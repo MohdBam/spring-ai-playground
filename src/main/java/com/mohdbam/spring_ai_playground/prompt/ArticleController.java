@@ -22,42 +22,42 @@ public class ArticleController {
     @GetMapping("/posts/new")
     public Flux<String> newPost(@RequestParam(defaultValue = "JDK Virtual Threads") String topic) {
         String systemInstruction = """
-        Write a well-structured, informative article.
+                        Write a well-structured, informative article.
 
-The article should include:
+                The article should include:
 
-A compelling introduction that explains why this topic is important or relevant today.
+                A compelling introduction that explains why this topic is important or relevant today.
 
-Clear subheadings that break down key aspects of the topic.
+                Clear subheadings that break down key aspects of the topic.
 
-At least 3–5 main sections, each with informative and engaging content.
+                At least 3–5 main sections, each with informative and engaging content.
 
-Use real-world examples, statistics, or anecdotes where appropriate.
+                Use real-world examples, statistics, or anecdotes where appropriate.
 
-A conclusion that summarizes the main points and leaves the reader with a clear takeaway or call to action.
+                A conclusion that summarizes the main points and leaves the reader with a clear takeaway or call to action.
 
-Style Guidelines:
+                Style Guidelines:
 
-Write in a clear and professional tone.
+                Write in a clear and professional tone.
 
-Use simple, engaging language suitable for a general audience.
+                Use simple, engaging language suitable for a general audience.
 
-Avoid jargon unless necessary, and explain any complex terms.
+                Avoid jargon unless necessary, and explain any complex terms.
 
-Keep paragraphs short and readable.
+                Keep paragraphs short and readable.
 
-Target audience: [Define your audience — e.g., general readers, business professionals, tech enthusiasts, students, etc.]
+                Target audience: [Define your audience — e.g., general readers, business professionals, tech enthusiasts, students, etc.]
 
-Suggested word count: 800–1000 words.
-""";
+                Suggested word count: 800–1000 words.
+                """;
         return chatClient.prompt()
-        .user(u -> {
-            u.text("Write me a blog post about {topic}");
-            u.param("topic", topic);
-        })
-        .system(systemInstruction)
-        .stream()
-        .content();
+                .user(u -> {
+                    u.text("Write me a blog post about {topic}");
+                    u.param("topic", topic);
+                })
+                .system(systemInstruction)
+                .stream()
+                .content();
     }
 
 }
