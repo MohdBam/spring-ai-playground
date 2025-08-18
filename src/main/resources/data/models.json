@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "name": "gpt-3.5-turbo",
+      "provider": "OpenAI",
+      "description": "A variant of GPT-3 optimized for chat applications.",
+      "max_tokens": 4096,
+      "price_per_1k_tokens": 0.002
+    },
+    {
+      "name": "gpt-4",
+      "provider": "OpenAI",
+      "description": "The latest version of OpenAI's language model with improved capabilities.",
+      "max_tokens": 8192,
+      "price_per_1k_tokens": 0.03
+    },
+    {
+      "name": "claude-2",
+      "provider": "Anthropic",
+      "description": "A powerful language model designed for safety and reliability.",
+      "max_tokens": 100000,
+      "price_per_1k_tokens": 0.01
+    },
+    {
+      "name": "gemini-1.5-pro",
+      "provider": "Google DeepMind",
+      "description": "An advanced AI model from Google with enhanced reasoning abilities.",
+      "max_tokens": 100000,
+      "price_per_1k_tokens": 0.015
+    }
+  ]
+}
