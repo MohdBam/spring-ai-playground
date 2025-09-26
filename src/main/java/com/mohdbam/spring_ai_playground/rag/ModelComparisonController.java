@@ -32,7 +32,7 @@ public class ModelComparisonController {
     @GetMapping("/compare-models/rag")
     public String compareModelsRag() {
         return chatClient.prompt()
-                .user("Give me a list of all the models from OpenAI along with their context window.")
+                .user("Give me a list of all the models from OpenAI along with their token.")
                 .advisors(new QuestionAnswerAdvisor(vectorStore))
                 .call()
                 .content();
